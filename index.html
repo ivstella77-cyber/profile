@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김효은 | 자기소개</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- 상단 오른쪽 버튼 영역 -->
+    <header class="top-bar">
+      <div class="controls">
+        <button id="langToggle" class="control-btn" type="button" aria-label="언어 전환">
+          <span class="lang-option active" data-lang-label="ko">한국어</span>
+          <span class="divider">/</span>
+          <span class="lang-option" data-lang-label="ja">日本語</span>
+        </button>
+        <button id="themeToggle" class="control-btn" type="button" aria-label="다크모드 전환">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeText" data-i18n="themeDark">다크모드</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- 프로필(상단) 섹션 -->
+      <section class="hero">
+        <div class="avatar" role="img" aria-label="개발자 프로필 이모지">👩‍💻</div>
+        <h1 class="name" data-i18n="name">김효은</h1>
+        <p class="intro" data-i18n="intro">
+          일본어과 신입생 · 매일 조금씩 배우고 만드는 중입니다.
+        </p>
+      </section>
+
+      <!-- 관심 분야 섹션 -->
+      <section class="section" aria-labelledby="interests-title">
+        <h2 id="interests-title" class="section-title" data-i18n="interestsTitle">관심 분야</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🌐</div>
+            <h3 class="card-title" data-i18n="card1Title">웹 개발</h3>
+            <p class="card-desc" data-i18n="card1Desc">
+              누구나 쉽고 편하게 쓸 수 있는 깔끔한 화면과 기능을 만드는 데 관심이 있어요.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🤖</div>
+            <h3 class="card-title" data-i18n="card2Title">인공지능</h3>
+            <p class="card-desc" data-i18n="card2Desc">
+              AI 에이전트를 활용해 개발 효율을 높이고 새로운 아이디어를 실험해 보고 있어요.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎮</div>
+            <h3 class="card-title" data-i18n="card3Title">게임</h3>
+            <p class="card-desc" data-i18n="card3Desc">
+              직접 움직이고 반응하는 인터랙티브한 화면과 게임 로직 구현에 흥미가 있어요.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 올해 목표 섹션 -->
+      <section class="section" aria-labelledby="goals-title">
+        <h2 id="goals-title" class="section-title" data-i18n="goalsTitle">올해 목표</h2>
+        <ul class="checklist" id="goalList">
+          <li class="check-item">
+            <label>
+              <input type="checkbox" data-goal="0" checked />
+              <span data-i18n="goal1">HTML, CSS, JavaScript 기초 익히기</span>
+            </label>
+          </li>
+          <li class="check-item">
+            <label>
+              <input type="checkbox" data-goal="1" />
+              <span data-i18n="goal2">Git과 GitHub로 프로젝트 관리하기</span>
+            </label>
+          </li>
+          <li class="check-item">
+            <label>
+              <input type="checkbox" data-goal="2" />
+              <span data-i18n="goal3">나만의 첫 웹 프로젝트 완성하기</span>
+            </label>
+          </li>
+          <li class="check-item">
+            <label>
+              <input type="checkbox" data-goal="3" />
+              <span data-i18n="goal4">알고리즘 문제 하루 1개씩 풀기</span>
+            </label>
+          </li>
+          <li class="check-item">
+            <label>
+              <input type="checkbox" data-goal="4" />
+              <span data-i18n="goal5">일본어(JLPT) 꾸준히 공부하기</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 하단 연락처 영역 -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="mailto:ivstella77@gmail.com" class="footer-link">
+          <span aria-hidden="true">✉️</span>
+          <span>ivstella77@gmail.com</span>
+        </a>
+        <a href="https://github.com/ivstella77-cyber" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">💻</span>
+          <span>GitHub</span>
+        </a>
+      </div>
+      <p class="copyright" data-i18n="copyright">© 2026 김효은. Built with HTML, CSS &amp; JS.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
