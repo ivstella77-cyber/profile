@@ -97,7 +97,40 @@ body {
 /* 상단 프로필 영역 */
 .hero {
   text-align: center;
-  padding: 28px 16px 40px;
+  padding: 20px 16px 40px;
+}
+
+/* 타자 치듯 나타나는 상단 인사말 */
+.greeting-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.8em;
+  margin: 0 0 18px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.typing-cursor {
+  margin-left: 2px;
+  font-weight: 400;
+  animation: blinkCursor 0.8s step-end infinite;
+}
+
+@keyframes blinkCursor {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
 }
 
 .avatar {
@@ -145,21 +178,37 @@ body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
+  align-items: start;
 }
 
 .card {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 24px 20px;
+  padding: 20px;
   box-shadow: var(--shadow);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.25s ease;
+}
+
+.card:hover,
+.card.open {
+  border-color: var(--accent);
 }
 
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
-  border-color: var(--accent);
+}
+
+.card-header {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .card-icon {
@@ -174,16 +223,51 @@ body {
   margin-bottom: 14px;
 }
 
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .card-title {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 1.15rem;
   font-weight: 700;
 }
 
+.card-arrow {
+  color: var(--text-muted);
+  font-size: 1rem;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.card.open .card-arrow {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+/* 설명 영역 접힘/펼침 애니메이션 */
+.card-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.card.open .card-panel {
+  grid-template-rows: 1fr;
+}
+
 .card-desc {
+  overflow: hidden;
   margin: 0;
   font-size: 0.94rem;
   color: var(--text-muted);
+  transition: padding-top 0.28s ease;
+}
+
+.card.open .card-desc {
+  padding-top: 12px;
 }
 
 /* 올해 목표 체크리스트 */
@@ -198,7 +282,7 @@ body {
   transition: background-color 0.25s ease;
 }
 
-.check-item + .check-item {
+.check-item+.check-item {
   border-top: 1px solid var(--border);
 }
 
@@ -224,7 +308,7 @@ body {
   flex-shrink: 0;
 }
 
-.check-item input[type="checkbox"]:checked + span {
+.check-item input[type="checkbox"]:checked+span {
   text-decoration: line-through;
   color: var(--text-muted);
 }
