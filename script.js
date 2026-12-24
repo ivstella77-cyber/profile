@@ -2,7 +2,7 @@
 const translations = {
   ko: {
     pageTitle: '김효은 | 자기소개',
-    greeting: '안녕하세요! 제 페이지에 오신 걸 환영합니다 👋',
+    greeting: '안녕하세요! 저를 소개할게요!',
     name: '김효은',
     intro: '일본 IT 기업의 웹 엔지니어를 꿈꾸는 한국외대 융합일본지역학과 1학년입니다.',
     interestsTitle: '관심 분야',
@@ -26,7 +26,7 @@ const translations = {
     pageTitle: 'キム・ヒョウン | 自己紹介',
     greeting: 'こんにちは！ようこそ 👋',
     name: 'キム・ヒョウン',
-    intro: '日本のIT企業でWebエンジニアを目指す、韓国外国語大学 融合日本地域学科の1年生です。',
+    intro: '韓国外国語大学 融合日本地域学科の1年生です。日本のIT企業でWebエンジニアとして働くことを目指しています。',
     interestsTitle: '興味のある分野',
     card1Title: 'Web開発',
     card1Desc: '使いやすくきれいな画面や機能を作ることに興味があります。',
@@ -69,7 +69,7 @@ function startTyping(text) {
     if (index < chars.length) {
       greetingText.textContent += chars[index];
       index += 1;
-      typingTimer = setTimeout(typeNextChar, 75);
+      typingTimer = setTimeout(typeNextChar, 120);
     }
   }
 
